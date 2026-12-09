@@ -1,0 +1,50 @@
+# Git
+.git
+.github
+.gitignore
+
+# Python cache
+**/__pycache__
+**/*.pyc
+**/*.pyo
+
+# Virtual environments
+venv
+.venv
+env
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Development files
+.vscode
+.DS_Store
+
+# Notebooks
+notebooks
+**/.ipynb_checkpoints
+
+# MLflow
+mlruns
+mlartifacts
+mlflow.db
+mlflow.db-*
+
+# Testing
+tests
+.pytest_cache
+.coverage
+
+# Reports
+reports
+
+# Logs
+**/*.log
+
+# Development dependencies
+requirements-dev.txt
+
+# Documentation
+README.md
