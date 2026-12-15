@@ -145,3 +145,17 @@ PROTECTED_TERMS = {
     "should",
     "only"
 }
+
+# ==========================================
+# Retrieval Guardrail Configuration
+# ==========================================
+
+RELEVANCE_THRESHOLD = 0.35
+
+MIN_RETRIEVAL_RESULTS = 1
+
+# ==========================================
+# Guardrail Experiment Tracking
+# ==========================================
+
+GUARDRAIL_EXPERIMENT = "Banking-AI-Guardrails"
