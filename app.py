@@ -536,7 +536,7 @@ def render_answer(result: dict) -> None:
     with right:
         guard = result.get("guardrail") or {}
         points = [(f"Risk level: {risk}",
-                   "; ".join(result.get("risk_reasons") or []) or
+                   " ".join(result.get("risk_reasons") or []) or
                    "Combines the intent, urgency and wording of the message.")]
         if guard:
             sem = guard.get("semantic_score")
