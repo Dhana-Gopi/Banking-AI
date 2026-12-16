@@ -1,0 +1,288 @@
+{
+  "selected_model": "tfidf_word_char_logreg",
+  "selection_rule": "highest grouped-CV macro-F1, then QA accuracy",
+  "cv_scheme": "StratifiedGroupKFold(n_splits=5) grouped by query_text (66 unique texts in 200 tickets)",
+  "cv_accuracy": 0.625,
+  "cv_macro_f1": 0.5886,
+  "cv_macro_f1_std": 0.081,
+  "naive_cv_accuracy": 1.0,
+  "cv_classification_report": {
+    "Account Access": {
+      "precision": 0.16666666666666666,
+      "recall": 0.1,
+      "f1-score": 0.125,
+      "support": 50.0
+    },
+    "Fraud": {
+      "precision": 0.6153846153846154,
+      "recall": 0.8,
+      "f1-score": 0.6956521739130435,
+      "support": 50.0
+    },
+    "KYC": {
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1-score": 0.8181818181818182,
+      "support": 50.0
+    },
+    "Loan": {
+      "precision": 0.7777777777777778,
+      "recall": 0.7,
+      "f1-score": 0.7368421052631579,
+      "support": 50.0
+    },
+    "accuracy": 0.625,
+    "macro avg": {
+      "precision": 0.5774572649572649,
+      "recall": 0.625,
+      "f1-score": 0.5939190243395049,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.577457264957265,
+      "recall": 0.625,
+      "f1-score": 0.5939190243395049,
+      "support": 200.0
+    }
+  },
+  "external_qa_n": 20,
+  "external_qa_accuracy": 0.95,
+  "external_qa_accuracy_with_general_fallback": 0.95,
+  "general_threshold": 0.5,
+  "qa_top_probability": {
+    "min": 0.3338,
+    "median": 0.8424
+  },
+  "qa_predictions": [
+    {
+      "id": "QA001",
+      "expected": "Fraud",
+      "predicted": "Fraud",
+      "with_fallback": "Fraud",
+      "top_probability": 0.8396
+    },
+    {
+      "id": "QA002",
+      "expected": "Fraud",
+      "predicted": "Loan",
+      "with_fallback": "General",
+      "top_probability": 0.3338
+    },
+    {
+      "id": "QA003",
+      "expected": "Fraud",
+      "predicted": "Fraud",
+      "with_fallback": "Fraud",
+      "top_probability": 0.8348
+    },
+    {
+      "id": "QA004",
+      "expected": "Fraud",
+      "predicted": "Fraud",
+      "with_fallback": "Fraud",
+      "top_probability": 0.9038
+    },
+    {
+      "id": "QA005",
+      "expected": "Fraud",
+      "predicted": "Fraud",
+      "with_fallback": "Fraud",
+      "top_probability": 0.7615
+    },
+    {
+      "id": "QA006",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.9021
+    },
+    {
+      "id": "QA007",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.9276
+    },
+    {
+      "id": "QA008",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.8452
+    },
+    {
+      "id": "QA009",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.983
+    },
+    {
+      "id": "QA010",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.9278
+    },
+    {
+      "id": "QA011",
+      "expected": "KYC",
+      "predicted": "KYC",
+      "with_fallback": "KYC",
+      "top_probability": 0.965
+    },
+    {
+      "id": "QA012",
+      "expected": "KYC",
+      "predicted": "KYC",
+      "with_fallback": "KYC",
+      "top_probability": 0.6331
+    },
+    {
+      "id": "QA013",
+      "expected": "KYC",
+      "predicted": "KYC",
+      "with_fallback": "KYC",
+      "top_probability": 0.805
+    },
+    {
+      "id": "QA014",
+      "expected": "KYC",
+      "predicted": "KYC",
+      "with_fallback": "KYC",
+      "top_probability": 0.864
+    },
+    {
+      "id": "QA015",
+      "expected": "Account Access",
+      "predicted": "Account Access",
+      "with_fallback": "Account Access",
+      "top_probability": 0.552
+    },
+    {
+      "id": "QA016",
+      "expected": "Account Access",
+      "predicted": "Account Access",
+      "with_fallback": "Account Access",
+      "top_probability": 0.8157
+    },
+    {
+      "id": "QA017",
+      "expected": "Fraud",
+      "predicted": "Fraud",
+      "with_fallback": "Fraud",
+      "top_probability": 0.6437
+    },
+    {
+      "id": "QA018",
+      "expected": "Account Access",
+      "predicted": "Account Access",
+      "with_fallback": "Account Access",
+      "top_probability": 0.699
+    },
+    {
+      "id": "QA019",
+      "expected": "Loan",
+      "predicted": "Loan",
+      "with_fallback": "Loan",
+      "top_probability": 0.9567
+    },
+    {
+      "id": "QA020",
+      "expected": "KYC",
+      "predicted": "KYC",
+      "with_fallback": "KYC",
+      "top_probability": 0.897
+    }
+  ],
+  "general_probe": [
+    {
+      "text": "What are your branch timings?",
+      "top_label": "Account Access",
+      "top_probability": 0.4029
+    },
+    {
+      "text": "Hello",
+      "top_label": "Loan",
+      "top_probability": 0.3265
+    },
+    {
+      "text": "Do you have a branch near Anna Nagar?",
+      "top_label": "Fraud",
+      "top_probability": 0.461
+    },
+    {
+      "text": "What is the customer care number?",
+      "top_label": "Loan",
+      "top_probability": 0.3923
+    },
+    {
+      "text": "Thank you for your help",
+      "top_label": "Loan",
+      "top_probability": 0.5073
+    },
+    {
+      "text": "What is the weather today?",
+      "top_label": "Loan",
+      "top_probability": 0.5936
+    },
+    {
+      "text": "Is the bank open on Sunday?",
+      "top_label": "KYC",
+      "top_probability": 0.3439
+    },
+    {
+      "text": "How do I change my registered address?",
+      "top_label": "KYC",
+      "top_probability": 0.4414
+    },
+    {
+      "text": "What are the interest rates on fixed deposits?",
+      "top_label": "Account Access",
+      "top_probability": 0.4328
+    },
+    {
+      "text": "Can I get a new cheque book?",
+      "top_label": "Loan",
+      "top_probability": 0.3654
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.35,
+      "qa_accuracy_with_fallback": 0.95,
+      "general_probe_recall": 0.2
+    },
+    {
+      "threshold": 0.4,
+      "qa_accuracy_with_fallback": 0.95,
+      "general_probe_recall": 0.4
+    },
+    {
+      "threshold": 0.45,
+      "qa_accuracy_with_fallback": 0.95,
+      "general_probe_recall": 0.7
+    },
+    {
+      "threshold": 0.5,
+      "qa_accuracy_with_fallback": 0.95,
+      "general_probe_recall": 0.8
+    },
+    {
+      "threshold": 0.55,
+      "qa_accuracy_with_fallback": 0.95,
+      "general_probe_recall": 0.9
+    },
+    {
+      "threshold": 0.6,
+      "qa_accuracy_with_fallback": 0.9,
+      "general_probe_recall": 1.0
+    }
+  ],
+  "classes": [
+    "Account Access",
+    "Fraud",
+    "KYC",
+    "Loan"
+  ]
+}

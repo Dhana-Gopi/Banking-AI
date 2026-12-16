@@ -1,0 +1,91 @@
+{
+  "selected_model": "random_forest_balanced",
+  "selection_rule": "highest 5-fold CV PR-AUC on deployed features",
+  "deployed_features": [
+    "amount_inr",
+    "hour_of_day",
+    "day_of_week",
+    "derived: log_amount, is_night, is_weekend"
+  ],
+  "excluded_features": {
+    "fraud_reason": "target leakage (describes the recorded outcome)",
+    "shortcut_features": [
+      "transaction_type",
+      "merchant_category",
+      "merchant_name",
+      "city",
+      "is_international",
+      "velocity_flag",
+      "geo_anomaly_flag",
+      "high_amount_flag"
+    ],
+    "shortcut_reason": "perfect class separation in synthetic data (notebook 01 section 3.3); evaluated in a controlled experiment only",
+    "identifiers": [
+      "transaction_id",
+      "account_id",
+      "timestamp"
+    ]
+  },
+  "decision_threshold": 0.31,
+  "threshold_rule": "maximise F2 (recall-weighted) on out-of-fold training predictions",
+  "risk_bands": {
+    "High": "probability >= 0.31",
+    "Medium": "0.155 <= probability < 0.31",
+    "Low": "probability < 0.155",
+    "overlay": "international, velocity flag or ATM/Card-Not-Present/NEFT type raises Low to Medium"
+  },
+  "cv": {
+    "threshold_f2": 0.31,
+    "roc_auc": 0.9246,
+    "pr_auc": 0.8183,
+    "precision": 0.4324,
+    "recall": 0.8743,
+    "f1": 0.5787
+  },
+  "test": {
+    "roc_auc": 0.9383,
+    "pr_auc": 0.833,
+    "precision": 0.4522,
+    "recall": 0.8525,
+    "f1": 0.5909
+  },
+  "test_size": 500,
+  "test_confusion_matrix": {
+    "tn": 376,
+    "fp": 63,
+    "fn": 9,
+    "tp": 52
+  },
+  "amount_rule_15000_test": {
+    "precision": 1.0,
+    "recall": 0.7049,
+    "f1": 0.8269
+  },
+  "shortcut_experiment_best_cv_roc_auc": 1.0,
+  "profile": {
+    "overall_fraud_rate": 0.122,
+    "night_fraud_rate": 0.1398,
+    "legit_amount_p95": 12295.5525,
+    "legit_amount_max": 14999.4,
+    "legit_amount_median": 1306.43
+  },
+  "limitation": "Synthetic data with artificial thresholds (all amounts >= 15,000 are fraud); results will not transfer directly to real transactions.",
+  "query_rule_agreement": {
+    "qa_agreement": 0.95,
+    "qa_n": 20,
+    "ticket_agreement": 0.725,
+    "ticket_n": 200,
+    "base_risk_used": {
+      "Fraud": "High",
+      "KYC": "Medium",
+      "Loan": "Low",
+      "Account Access": "Low",
+      "General": "Low"
+    },
+    "alternative_all_sensitive_medium": {
+      "qa_agreement": 0.8,
+      "ticket_agreement": 0.5
+    },
+    "note": "Intent = true category, urgency = keyword cues only."
+  }
+}

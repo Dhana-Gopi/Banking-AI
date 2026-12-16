@@ -1,0 +1,116 @@
+{
+  "selected_model": "tfidf_word_char_logreg",
+  "cv_scheme": "StratifiedGroupKFold(n_splits=5) grouped by query_text",
+  "cv_accuracy": 0.19,
+  "cv_macro_f1": 0.1313,
+  "naive_cv_accuracy": 0.2,
+  "naive_cv_macro_f1": 0.1758,
+  "chance_accuracy_majority_class": 0.195,
+  "comparison": {
+    "majority_class_baseline": {
+      "grouped_cv_accuracy": 0.195,
+      "grouped_cv_macro_f1": 0.0544,
+      "naive_cv_accuracy": 0.195
+    },
+    "tfidf_word_logreg": {
+      "grouped_cv_accuracy": 0.17,
+      "grouped_cv_macro_f1": 0.1089,
+      "naive_cv_accuracy": 0.2
+    },
+    "tfidf_word_char_logreg": {
+      "grouped_cv_accuracy": 0.19,
+      "grouped_cv_macro_f1": 0.1313,
+      "naive_cv_accuracy": 0.2
+    }
+  },
+  "cv_classification_report": {
+    "Angry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 28.0
+    },
+    "Anxious": {
+      "precision": 0.2328767123287671,
+      "recall": 0.4358974358974359,
+      "f1-score": 0.30357142857142855,
+      "support": 39.0
+    },
+    "Confused": {
+      "precision": 0.16666666666666666,
+      "recall": 0.16216216216216217,
+      "f1-score": 0.1643835616438356,
+      "support": 37.0
+    },
+    "Frustrated": {
+      "precision": 0.2857142857142857,
+      "recall": 0.12903225806451613,
+      "f1-score": 0.17777777777777778,
+      "support": 31.0
+    },
+    "Neutral": {
+      "precision": 0.1875,
+      "recall": 0.09375,
+      "f1-score": 0.125,
+      "support": 32.0
+    },
+    "Urgent": {
+      "precision": 0.14814814814814814,
+      "recall": 0.24242424242424243,
+      "f1-score": 0.1839080459770115,
+      "support": 33.0
+    },
+    "accuracy": 0.19,
+    "macro avg": {
+      "precision": 0.17015096880964461,
+      "recall": 0.17721101642472611,
+      "f1-score": 0.15910680232834223,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.17497445096760164,
+      "recall": 0.19,
+      "f1-score": 0.16750777061730063,
+      "support": 200.0
+    }
+  },
+  "repeated_texts_with_conflicting_sentiment": 1.0,
+  "external_qa_accuracy": null,
+  "external_qa_note": "QA pairs have no sentiment labels.",
+  "urgency_mapping": {
+    "Urgent": "High",
+    "Angry": "High",
+    "Anxious": "High",
+    "Frustrated": "Medium",
+    "Confused": "Medium",
+    "Neutral": "Low"
+  },
+  "urgency_keywords_high": [
+    "urgent",
+    "urgently",
+    "immediately",
+    "asap",
+    "right now",
+    "emergency",
+    "stolen",
+    "hacked",
+    "didn't make",
+    "did not make",
+    "unauthorized",
+    "unauthorised"
+  ],
+  "urgency_keywords_medium": [
+    "blocked",
+    "frozen",
+    "locked",
+    "delayed",
+    "not received",
+    "haven't received",
+    "still",
+    "again",
+    "failing",
+    "rejected"
+  ],
+  "sentiment_urgency_min_confidence": 0.4,
+  "limitation": "Sentiment labels are assigned independently of the templated query text (the same sentence appears with different sentiments), so text-only models cannot learn them reliably. Treat predicted sentiment as indicative only; urgency also uses explicit keyword cues."
+}

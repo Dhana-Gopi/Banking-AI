@@ -1,0 +1,5 @@
+model,grouped_cv_accuracy,grouped_cv_macro_f1,grouped_cv_macro_f1_std,naive_cv_accuracy,naive_cv_macro_f1,qa_accuracy,qa_accuracy_with_general_fallback
+tfidf_word_char_logreg,0.625,0.5886,0.081,1.0,1.0,0.95,0.95
+tfidf_word_linearsvc_calibrated,0.625,0.5667,0.0516,1.0,1.0,0.95,0.95
+tfidf_word_complement_nb,0.575,0.52,0.1111,1.0,1.0,0.95,0.9
+tfidf_word_logreg,0.55,0.4933,0.1069,1.0,1.0,1.0,0.85
