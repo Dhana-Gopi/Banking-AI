@@ -1,0 +1,12 @@
+QA_ID,Question,Top_K,Retrieved_IDs,Expected_IDs,latency_ms,hit_rate,precision,recall,reciprocal_rank,complete_evidence
+QA001,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",1,['fraud_handling_policy_s6'],['fraud_handling_policy_s3'],7.082499971147627,0,0.0,0.0,0.0,0
+QA002,How long does fraud investigation take?,1,['fraud_handling_policy_s4'],['fraud_handling_policy_s4'],6.176042021252215,1,1.0,1.0,1.0,1
+QA004,Multiple small transactions are showing up that I didn't make,1,['fraud_handling_policy_s3'],"['fraud_handling_policy_s3', 'fraud_handling_policy_s5', 'fraud_handling_policy_s6']",6.337792030535638,1,1.0,0.3333333333333333,1.0,0
+QA006,What is the minimum CIBIL score required for a personal loan?,1,['loan_processing_policy_s2'],['loan_processing_policy_s2'],7.617167022544891,1,1.0,1.0,1.0,1
+QA007,How long will my home loan take to get approved?,1,['loan_processing_policy_s4'],['loan_processing_policy_s4'],7.538707985077053,1,1.0,1.0,1.0,1
+QA008,Can I foreclose my floating rate home loan without charges?,1,['loan_processing_policy_s7'],['loan_processing_policy_s7'],7.601624995004386,1,1.0,1.0,1.0,1
+QA009,My loan application was rejected. What can I do?,1,['loan_processing_policy_s6'],['loan_processing_policy_s6'],5.7240420137532055,1,1.0,1.0,1.0,1
+QA013,What documents do I need for KYC?,1,['kyc_policy_s2'],"['kyc_policy_s2', 'kyc_policy_s3']",5.846375017426908,1,1.0,0.5,1.0,0
+QA014,How often do I need to update my KYC?,1,['kyc_policy_s4'],['kyc_policy_s4'],6.537042034324259,1,1.0,1.0,1.0,1
+QA017,I got a call from someone claiming to be from the bank asking for my CVV,1,['fraud_handling_policy_s8'],['fraud_handling_policy_s8'],5.424708011560142,1,1.0,1.0,1.0,1
+QA019,What is the maximum education loan I can get for studying abroad?,1,['loan_processing_policy_s1'],['loan_processing_policy_s1'],5.034125002566725,1,1.0,1.0,1.0,1

@@ -1,0 +1,12 @@
+QA_ID,Expected_Chunks,Retrieved_Chunks,Hit@1,Hit@3,Precision@3,Recall@3,Reciprocal_Rank
+QA001,['fraud_handling_policy_s3'],"['fraud_handling_policy_s6', 'fraud_handling_policy_s5', 'fraud_handling_policy_s3']",0,1,0.3333333333333333,1.0,0.3333333333333333
+QA002,['fraud_handling_policy_s4'],"['fraud_handling_policy_s4', 'fraud_handling_policy_s3', 'fraud_handling_policy_s7']",1,1,0.3333333333333333,1.0,1.0
+QA004,"['fraud_handling_policy_s3', 'fraud_handling_policy_s5', 'fraud_handling_policy_s6']","['fraud_handling_policy_s3', 'fraud_handling_policy_s6', 'fraud_handling_policy_s7']",1,1,0.6666666666666666,0.6666666666666666,1.0
+QA006,['loan_processing_policy_s2'],"['loan_processing_policy_s2', 'loan_processing_policy_s6', 'loan_processing_policy_s7']",1,1,0.3333333333333333,1.0,1.0
+QA007,['loan_processing_policy_s4'],"['loan_processing_policy_s4', 'loan_processing_policy_s8', 'loan_processing_policy_s6']",1,1,0.3333333333333333,1.0,1.0
+QA008,['loan_processing_policy_s7'],"['loan_processing_policy_s7', 'loan_processing_policy_s5', 'loan_processing_policy_s1']",1,1,0.3333333333333333,1.0,1.0
+QA009,['loan_processing_policy_s6'],"['loan_processing_policy_s6', 'loan_processing_policy_s3', 'loan_processing_policy_s8']",1,1,0.3333333333333333,1.0,1.0
+QA013,"['kyc_policy_s2', 'kyc_policy_s3']","['kyc_policy_s2', 'loan_processing_policy_s3', 'kyc_policy_s3']",1,1,0.6666666666666666,1.0,1.0
+QA014,['kyc_policy_s4'],"['kyc_policy_s4', 'kyc_policy_s7', 'kyc_policy_s6']",1,1,0.3333333333333333,1.0,1.0
+QA017,['fraud_handling_policy_s8'],"['fraud_handling_policy_s8', 'fraud_handling_policy_s3', 'fraud_handling_policy_s4']",1,1,0.3333333333333333,1.0,1.0
+QA019,['loan_processing_policy_s1'],"['loan_processing_policy_s1', 'loan_processing_policy_s2', 'loan_processing_policy_s5']",1,1,0.3333333333333333,1.0,1.0

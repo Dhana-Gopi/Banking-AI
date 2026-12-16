@@ -1,0 +1,12 @@
+QA_ID,Question,recall_original,reciprocal_rank_original,complete_evidence_original,recall_optimized,reciprocal_rank_optimized,complete_evidence_optimized,Recall_Change,RR_Change,Ranking_Status
+QA001,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",1.0,0.5,1,1.0,0.3333333333333333,1,0.0,-0.16666666666666669,Declined
+QA002,How long does fraud investigation take?,1.0,1.0,1,1.0,1.0,1,0.0,0.0,Unchanged
+QA004,Multiple small transactions are showing up that I didn't make,0.3333333333333333,0.5,0,0.3333333333333333,1.0,0,0.0,0.5,Improved
+QA006,What is the minimum CIBIL score required for a personal loan?,1.0,1.0,1,1.0,1.0,1,0.0,0.0,Unchanged
+QA007,How long will my home loan take to get approved?,1.0,1.0,1,1.0,1.0,1,0.0,0.0,Unchanged
+QA008,Can I foreclose my floating rate home loan without charges?,1.0,1.0,1,1.0,1.0,1,0.0,0.0,Unchanged
+QA009,My loan application was rejected. What can I do?,0.0,0.0,0,0.0,0.0,0,0.0,0.0,Unchanged
+QA013,What documents do I need for KYC?,1.0,1.0,1,1.0,0.3333333333333333,1,0.0,-0.6666666666666667,Declined
+QA014,How often do I need to update my KYC?,0.0,0.0,0,1.0,0.25,1,1.0,0.25,Improved
+QA017,I got a call from someone claiming to be from the bank asking for my CVV,0.0,0.0,0,1.0,1.0,1,1.0,1.0,Improved
+QA019,What is the maximum education loan I can get for studying abroad?,1.0,0.5,1,1.0,0.5,1,0.0,0.0,Unchanged

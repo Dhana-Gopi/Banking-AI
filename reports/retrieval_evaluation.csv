@@ -1,0 +1,21 @@
+QA_ID,Question,Expected_Reference,Top_1,Top_2,Top_3,Top_1_Score,Coverage
+QA001,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?","Fraud Handling Policy §3, §4",fraud_handling_policy_s6,fraud_handling_policy_s5,fraud_handling_policy_s3,0.5348,Answerable
+QA002,How long does fraud investigation take?,Fraud Handling Policy §4,fraud_handling_policy_s4,fraud_handling_policy_s3,fraud_handling_policy_s7,0.5951,Answerable
+QA003,Someone used my OTP to transfer money. Can I get a refund?,"Fraud Handling Policy §3.2, §6",refund_dispute_policy_s6,fraud_handling_policy_s8,fraud_handling_policy_s7,0.4397,Partially Answerable
+QA004,Multiple small transactions are showing up that I didn't make,Fraud Handling Policy §5 High Risk,fraud_handling_policy_s3,fraud_handling_policy_s6,fraud_handling_policy_s7,0.3527,Answerable
+QA005,I received an OTP I didn't request. Is my account safe?,"Fraud Handling Policy §5, §6.2",fraud_handling_policy_s8,kyc_policy_s8,fraud_handling_policy_s3,0.3939,Partially Answerable
+QA006,What is the minimum CIBIL score required for a personal loan?,Loan Processing Policy §2.2,loan_processing_policy_s2,loan_processing_policy_s6,loan_processing_policy_s7,0.5967,Answerable
+QA007,How long will my home loan take to get approved?,Loan Processing Policy §4.3,loan_processing_policy_s4,loan_processing_policy_s8,loan_processing_policy_s6,0.5687,Answerable
+QA008,Can I foreclose my floating rate home loan without charges?,Loan Processing Policy §7.1,loan_processing_policy_s7,loan_processing_policy_s5,loan_processing_policy_s1,0.5639,Answerable
+QA009,My loan application was rejected. What can I do?,Loan Processing Policy §6,loan_processing_policy_s6,loan_processing_policy_s3,loan_processing_policy_s8,0.5553,Answerable
+QA010,I lost my job. Can I pause my loan EMIs?,Loan Processing Policy — Restructuring clause,loan_processing_policy_s8,refund_dispute_policy_s6,loan_processing_policy_s6,0.3362,Missing Evidence
+QA011,Why is my account restricted? I submitted KYC documents last week.,KYC Policy §6.1,kyc_policy_s6,kyc_policy_s7,kyc_policy_s2,0.5729,Partially Answerable
+QA012,My Aadhaar name and bank name don't match. How do I fix this?,KYC Policy §2.1,kyc_policy_s2,fraud_handling_policy_s6,loan_processing_policy_s3,0.3493,Missing Evidence
+QA013,What documents do I need for KYC?,KYC Policy §2.1,kyc_policy_s2,loan_processing_policy_s3,kyc_policy_s3,0.6435,Answerable
+QA014,How often do I need to update my KYC?,KYC Policy §4,kyc_policy_s4,kyc_policy_s7,kyc_policy_s6,0.6266,Answerable
+QA015,I'm locked out of my net banking. How do I regain access?,Account Access Policy,fraud_handling_policy_s6,fraud_handling_policy_s3,fraud_handling_policy_s1,0.3183,Missing Evidence
+QA016,My salary hasn't been credited even though it's the 5th,Standard account operations,refund_dispute_policy_s6,kyc_policy_s6,loan_processing_policy_s7,0.2886,Missing Evidence
+QA017,I got a call from someone claiming to be from the bank asking for my CVV,Fraud Handling Policy §8.4,fraud_handling_policy_s8,fraud_handling_policy_s3,fraud_handling_policy_s4,0.458,Answerable
+QA018,Can I open a joint account with my spouse?,Account Opening Policy,kyc_policy_s2,kyc_policy_s6,kyc_policy_s8,0.2237,Missing Evidence
+QA019,What is the maximum education loan I can get for studying abroad?,Loan Processing Policy §1.4,loan_processing_policy_s1,loan_processing_policy_s2,loan_processing_policy_s5,0.4441,Answerable
+QA020,My video KYC keeps failing. What should I do?,KYC Policy §5,kyc_policy_s5,kyc_policy_s7,kyc_policy_s8,0.4692,Partially Answerable

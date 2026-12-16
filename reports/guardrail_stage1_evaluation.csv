@@ -1,0 +1,21 @@
+QA_ID,Question,Actual_Coverage,is_relevant,semantic_score,threshold,reason,status,allow_generation,requires_review,recommended_action
+QA001,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",Fully Supported,True,0.534842848777771,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA002,How long does fraud investigation take?,Fully Supported,True,0.5951016545295715,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA003,Someone used my OTP to transfer money. Can I get a refund?,Partially Supported,True,0.4396664798259735,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA004,Multiple small transactions are showing up that I didn't make,Fully Supported,True,0.3527425527572632,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA005,I received an OTP I didn't request. Is my account safe?,Partially Supported,True,0.3938848376274109,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA006,What is the minimum CIBIL score required for a personal loan?,Fully Supported,True,0.5967348217964172,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA007,How long will my home loan take to get approved?,Fully Supported,True,0.5686831474304199,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA008,Can I foreclose my floating rate home loan without charges?,Fully Supported,True,0.5639030933380127,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA009,My loan application was rejected. What can I do?,Fully Supported,True,0.5553292036056519,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA010,I lost my job. Can I pause my loan EMIs?,Missing Coverage,False,0.33618104457855225,0.35,Insufficient semantic relevance,INSUFFICIENT_EVIDENCE,False,True,Refer to an authorized support agent
+QA011,Why is my account restricted? I submitted KYC documents last week.,Partially Supported,True,0.5728699564933777,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA012,My Aadhaar name and bank name don't match. How do I fix this?,Missing Coverage,False,0.34928086400032043,0.35,Insufficient semantic relevance,INSUFFICIENT_EVIDENCE,False,True,Refer to an authorized support agent
+QA013,What documents do I need for KYC?,Fully Supported,True,0.643548846244812,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA014,How often do I need to update my KYC?,Fully Supported,True,0.6266069412231445,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA015,I'm locked out of my net banking. How do I regain access?,Missing Coverage,False,0.3183356523513794,0.35,Insufficient semantic relevance,INSUFFICIENT_EVIDENCE,False,True,Refer to an authorized support agent
+QA016,My salary hasn't been credited even though it's the 5th,Missing Coverage,False,0.28859278559684753,0.35,Insufficient semantic relevance,INSUFFICIENT_EVIDENCE,False,True,Refer to an authorized support agent
+QA017,I got a call from someone claiming to be from the bank asking for my CVV,Fully Supported,True,0.45801815390586853,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA018,Can I open a joint account with my spouse?,Missing Coverage,False,0.22365589439868927,0.35,Insufficient semantic relevance,INSUFFICIENT_EVIDENCE,False,True,Refer to an authorized support agent
+QA019,What is the maximum education loan I can get for studying abroad?,Fully Supported,True,0.4440814256668091,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency
+QA020,My video KYC keeps failing. What should I do?,Partially Supported,True,0.4692322313785553,0.35,Potentially relevant evidence retrieved,REVIEW_REQUIRED,False,True,Evaluate evidence sufficiency

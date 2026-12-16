@@ -1,0 +1,6 @@
+,Score
+Hit@1,0.9091
+Hit@3,1.0
+Precision@3,0.3939
+Recall@3,0.9697
+MRR@3,0.9394

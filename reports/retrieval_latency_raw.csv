@@ -1,0 +1,331 @@
+Method,Repeat,Query,Latency_ms
+WRRF_95_05,1,Can I foreclose my floating rate home loan without charges?,41.98912502033636
+MiniLM_FAISS,1,Can I foreclose my floating rate home loan without charges?,8.24133399873972
+WRRF_90_10,1,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",8.512999978847802
+WRRF_90_10,1,Can I foreclose my floating rate home loan without charges?,7.336916984058917
+WRRF_95_05,1,How long will my home loan take to get approved?,6.7302500247024
+WRRF_90_10,1,How long does fraud investigation take?,8.588167023845017
+WRRF_90_10,1,I got a call from someone claiming to be from the bank asking for my CVV,7.8273339895531535
+WRRF_90_10,1,How long will my home loan take to get approved?,8.813458029180765
+MiniLM_FAISS,1,What is the maximum education loan I can get for studying abroad?,6.365499983076006
+WRRF_90_10,1,What is the minimum CIBIL score required for a personal loan?,7.136875006835908
+WRRF_90_10,1,How often do I need to update my KYC?,6.823542003985494
+WRRF_95_05,1,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",7.616750022862107
+MiniLM_FAISS,1,I got a call from someone claiming to be from the bank asking for my CVV,9.026999992784113
+WRRF_95_05,1,What documents do I need for KYC?,6.011165969539434
+WRRF_95_05,1,Multiple small transactions are showing up that I didn't make,6.498208036646247
+MiniLM_FAISS,1,My loan application was rejected. What can I do?,4.5925830490887165
+WRRF_95_05,1,What is the minimum CIBIL score required for a personal loan?,5.704833019990474
+MiniLM_FAISS,1,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.680084006395191
+WRRF_95_05,1,I got a call from someone claiming to be from the bank asking for my CVV,5.707333970349282
+WRRF_90_10,1,Multiple small transactions are showing up that I didn't make,5.699833040125668
+WRRF_90_10,1,What documents do I need for KYC?,5.690166028216481
+MiniLM_FAISS,1,Multiple small transactions are showing up that I didn't make,4.38774999929592
+WRRF_90_10,1,My loan application was rejected. What can I do?,5.003665981348604
+WRRF_90_10,1,What is the maximum education loan I can get for studying abroad?,4.7307920176535845
+MiniLM_FAISS,1,What is the minimum CIBIL score required for a personal loan?,4.460708994884044
+WRRF_95_05,1,How often do I need to update my KYC?,4.3699159868992865
+MiniLM_FAISS,1,How long will my home loan take to get approved?,4.378959012683481
+WRRF_95_05,1,My loan application was rejected. What can I do?,4.13337501231581
+WRRF_95_05,1,What is the maximum education loan I can get for studying abroad?,4.490499966777861
+MiniLM_FAISS,1,How often do I need to update my KYC?,4.209417034871876
+WRRF_95_05,1,How long does fraud investigation take?,4.321375046856701
+MiniLM_FAISS,1,How long does fraud investigation take?,3.877583018038422
+MiniLM_FAISS,1,What documents do I need for KYC?,3.4035839489661157
+WRRF_95_05,2,What is the maximum education loan I can get for studying abroad?,4.743084020446986
+WRRF_95_05,2,How long will my home loan take to get approved?,4.4206250458955765
+MiniLM_FAISS,2,What documents do I need for KYC?,4.098500008694828
+WRRF_95_05,2,How long does fraud investigation take?,3.658084024209529
+WRRF_90_10,2,Multiple small transactions are showing up that I didn't make,3.961583017371595
+MiniLM_FAISS,2,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.6000830004923046
+WRRF_90_10,2,I got a call from someone claiming to be from the bank asking for my CVV,3.7671669851988554
+WRRF_90_10,2,How long will my home loan take to get approved?,3.869500011205673
+MiniLM_FAISS,2,Can I foreclose my floating rate home loan without charges?,3.321541997138411
+MiniLM_FAISS,2,I got a call from someone claiming to be from the bank asking for my CVV,3.881749988067895
+WRRF_95_05,2,What documents do I need for KYC?,4.60587500128895
+WRRF_90_10,2,What documents do I need for KYC?,5.090749997179955
+WRRF_90_10,2,My loan application was rejected. What can I do?,5.140249966643751
+WRRF_95_05,2,My loan application was rejected. What can I do?,5.953667045105249
+WRRF_90_10,2,Can I foreclose my floating rate home loan without charges?,9.89016704261303
+WRRF_95_05,2,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",7.84258299972862
+WRRF_90_10,2,What is the minimum CIBIL score required for a personal loan?,8.505500038154423
+MiniLM_FAISS,2,How long does fraud investigation take?,6.954499986022711
+WRRF_95_05,2,How often do I need to update my KYC?,8.39433295186609
+WRRF_90_10,2,How often do I need to update my KYC?,10.48695802455768
+WRRF_95_05,2,I got a call from someone claiming to be from the bank asking for my CVV,9.707791963592172
+WRRF_90_10,2,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",9.608499996829778
+WRRF_95_05,2,What is the minimum CIBIL score required for a personal loan?,9.509999945294112
+WRRF_90_10,2,How long does fraud investigation take?,7.549625006504357
+MiniLM_FAISS,2,Multiple small transactions are showing up that I didn't make,8.267041994258761
+MiniLM_FAISS,2,What is the minimum CIBIL score required for a personal loan?,8.251582970842719
+MiniLM_FAISS,2,What is the maximum education loan I can get for studying abroad?,9.058375027962029
+WRRF_95_05,2,Multiple small transactions are showing up that I didn't make,8.528249978553504
+MiniLM_FAISS,2,My loan application was rejected. What can I do?,6.380792008712888
+MiniLM_FAISS,2,How long will my home loan take to get approved?,5.389707977883518
+MiniLM_FAISS,2,How often do I need to update my KYC?,7.617917028255761
+WRRF_90_10,2,What is the maximum education loan I can get for studying abroad?,6.431625050026923
+WRRF_95_05,2,Can I foreclose my floating rate home loan without charges?,8.850709011312574
+WRRF_95_05,3,How often do I need to update my KYC?,6.872666999697685
+WRRF_95_05,3,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",7.612500048708171
+WRRF_90_10,3,Multiple small transactions are showing up that I didn't make,5.195375008042902
+MiniLM_FAISS,3,I got a call from someone claiming to be from the bank asking for my CVV,5.857667012605816
+WRRF_90_10,3,How often do I need to update my KYC?,4.893917008303106
+WRRF_95_05,3,My loan application was rejected. What can I do?,4.837792017497122
+MiniLM_FAISS,3,How long does fraud investigation take?,4.9370419583283365
+MiniLM_FAISS,3,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.827667027711868
+WRRF_90_10,3,How long will my home loan take to get approved?,5.4254160495474935
+MiniLM_FAISS,3,What is the minimum CIBIL score required for a personal loan?,4.915707977488637
+WRRF_95_05,3,Can I foreclose my floating rate home loan without charges?,5.135166982654482
+MiniLM_FAISS,3,What is the maximum education loan I can get for studying abroad?,5.808875022921711
+MiniLM_FAISS,3,How long will my home loan take to get approved?,4.257583001162857
+WRRF_90_10,3,What is the maximum education loan I can get for studying abroad?,5.232417024672031
+WRRF_90_10,3,Can I foreclose my floating rate home loan without charges?,5.503749998752028
+WRRF_90_10,3,What documents do I need for KYC?,4.593499994371086
+MiniLM_FAISS,3,What documents do I need for KYC?,4.447125014849007
+WRRF_90_10,3,My loan application was rejected. What can I do?,5.142250040080398
+WRRF_95_05,3,Multiple small transactions are showing up that I didn't make,4.993291979189962
+MiniLM_FAISS,3,Multiple small transactions are showing up that I didn't make,4.538249981123954
+WRRF_95_05,3,What documents do I need for KYC?,5.263875005766749
+WRRF_95_05,3,I got a call from someone claiming to be from the bank asking for my CVV,6.390166992787272
+WRRF_95_05,3,How long does fraud investigation take?,4.852292011491954
+WRRF_95_05,3,What is the minimum CIBIL score required for a personal loan?,5.2046250202693045
+MiniLM_FAISS,3,Can I foreclose my floating rate home loan without charges?,5.852875008713454
+WRRF_90_10,3,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",5.408667027950287
+WRRF_95_05,3,How long will my home loan take to get approved?,5.444125039502978
+WRRF_90_10,3,I got a call from someone claiming to be from the bank asking for my CVV,4.910249961540103
+WRRF_95_05,3,What is the maximum education loan I can get for studying abroad?,5.083916999865323
+MiniLM_FAISS,3,How often do I need to update my KYC?,4.906125017441809
+WRRF_90_10,3,How long does fraud investigation take?,7.45475001167506
+MiniLM_FAISS,3,My loan application was rejected. What can I do?,4.045541048981249
+WRRF_90_10,3,What is the minimum CIBIL score required for a personal loan?,5.18254196504131
+WRRF_95_05,4,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",8.412625000346452
+WRRF_95_05,4,My loan application was rejected. What can I do?,4.842332971747965
+WRRF_95_05,4,How often do I need to update my KYC?,5.090292019303888
+MiniLM_FAISS,4,I got a call from someone claiming to be from the bank asking for my CVV,5.366874975152314
+WRRF_95_05,4,What is the minimum CIBIL score required for a personal loan?,6.180915981531143
+WRRF_90_10,4,Can I foreclose my floating rate home loan without charges?,9.290416026487947
+MiniLM_FAISS,4,Can I foreclose my floating rate home loan without charges?,5.166292015928775
+WRRF_90_10,4,How often do I need to update my KYC?,5.586166982538998
+MiniLM_FAISS,4,What is the maximum education loan I can get for studying abroad?,7.047082995995879
+MiniLM_FAISS,4,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",5.232166964560747
+MiniLM_FAISS,4,How long does fraud investigation take?,4.7933749738149345
+WRRF_90_10,4,What is the maximum education loan I can get for studying abroad?,8.419124991632998
+WRRF_90_10,4,What documents do I need for KYC?,5.0692089716903865
+MiniLM_FAISS,4,Multiple small transactions are showing up that I didn't make,5.034792004153132
+MiniLM_FAISS,4,What is the minimum CIBIL score required for a personal loan?,6.391124974470586
+WRRF_90_10,4,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",5.458957981318235
+WRRF_95_05,4,Can I foreclose my floating rate home loan without charges?,5.650666018482298
+WRRF_95_05,4,What is the maximum education loan I can get for studying abroad?,8.341040986124426
+WRRF_95_05,4,How long does fraud investigation take?,4.958875011652708
+WRRF_95_05,4,How long will my home loan take to get approved?,6.63154199719429
+WRRF_90_10,4,My loan application was rejected. What can I do?,6.75229198532179
+MiniLM_FAISS,4,What documents do I need for KYC?,6.043832981958985
+WRRF_95_05,4,Multiple small transactions are showing up that I didn't make,12.862999981734902
+MiniLM_FAISS,4,How often do I need to update my KYC?,5.692042002920061
+MiniLM_FAISS,4,How long will my home loan take to get approved?,10.81837498350069
+WRRF_90_10,4,What is the minimum CIBIL score required for a personal loan?,6.019916967488825
+WRRF_95_05,4,What documents do I need for KYC?,11.361625045537949
+WRRF_90_10,4,How long does fraud investigation take?,9.880916972178966
+WRRF_90_10,4,How long will my home loan take to get approved?,5.520083010196686
+WRRF_95_05,4,I got a call from someone claiming to be from the bank asking for my CVV,6.690541980788112
+MiniLM_FAISS,4,My loan application was rejected. What can I do?,11.733375024050474
+WRRF_90_10,4,I got a call from someone claiming to be from the bank asking for my CVV,13.362457975745201
+WRRF_90_10,4,Multiple small transactions are showing up that I didn't make,6.168666994199157
+WRRF_90_10,5,How long does fraud investigation take?,12.200792029034346
+WRRF_90_10,5,How often do I need to update my KYC?,14.211625035386533
+WRRF_90_10,5,How long will my home loan take to get approved?,6.757750001270324
+MiniLM_FAISS,5,What documents do I need for KYC?,12.07204203819856
+WRRF_90_10,5,What documents do I need for KYC?,10.31966699520126
+WRRF_95_05,5,I got a call from someone claiming to be from the bank asking for my CVV,7.333124987781048
+MiniLM_FAISS,5,My loan application was rejected. What can I do?,9.625541977584362
+MiniLM_FAISS,5,How long does fraud investigation take?,5.957999965175986
+WRRF_95_05,5,Multiple small transactions are showing up that I didn't make,5.500999977812171
+MiniLM_FAISS,5,Multiple small transactions are showing up that I didn't make,9.243290987797081
+WRRF_95_05,5,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",6.098374957218766
+MiniLM_FAISS,5,How long will my home loan take to get approved?,7.736291969195008
+WRRF_95_05,5,How long will my home loan take to get approved?,6.013832986354828
+WRRF_90_10,5,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",5.4305000230669975
+WRRF_95_05,5,My loan application was rejected. What can I do?,8.819958020467311
+WRRF_90_10,5,What is the minimum CIBIL score required for a personal loan?,5.536540993489325
+MiniLM_FAISS,5,Can I foreclose my floating rate home loan without charges?,6.990875001065433
+WRRF_90_10,5,Multiple small transactions are showing up that I didn't make,5.137374973855913
+MiniLM_FAISS,5,I got a call from someone claiming to be from the bank asking for my CVV,4.384541010949761
+WRRF_95_05,5,What is the minimum CIBIL score required for a personal loan?,7.376333000138402
+MiniLM_FAISS,5,What is the maximum education loan I can get for studying abroad?,4.019708023406565
+WRRF_90_10,5,I got a call from someone claiming to be from the bank asking for my CVV,4.338333033956587
+MiniLM_FAISS,5,How often do I need to update my KYC?,3.3275840105488896
+WRRF_95_05,5,How often do I need to update my KYC?,6.609166972339153
+WRRF_95_05,5,What is the maximum education loan I can get for studying abroad?,4.505624994635582
+MiniLM_FAISS,5,What is the minimum CIBIL score required for a personal loan?,3.902417025528848
+WRRF_95_05,5,How long does fraud investigation take?,6.036459002643824
+WRRF_90_10,5,What is the maximum education loan I can get for studying abroad?,4.201832984108478
+MiniLM_FAISS,5,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.601791977416724
+WRRF_95_05,5,Can I foreclose my floating rate home loan without charges?,3.826916974503547
+WRRF_90_10,5,My loan application was rejected. What can I do?,7.009541965089738
+WRRF_90_10,5,Can I foreclose my floating rate home loan without charges?,4.407000029459596
+WRRF_95_05,5,What documents do I need for KYC?,4.511958046350628
+WRRF_95_05,6,Can I foreclose my floating rate home loan without charges?,5.9408340021036565
+WRRF_95_05,6,How long will my home loan take to get approved?,4.252457991242409
+MiniLM_FAISS,6,Can I foreclose my floating rate home loan without charges?,3.427957999520004
+WRRF_90_10,6,Multiple small transactions are showing up that I didn't make,3.7434169789776206
+WRRF_90_10,6,How long does fraud investigation take?,6.231917010154575
+WRRF_95_05,6,Multiple small transactions are showing up that I didn't make,4.233832994941622
+WRRF_95_05,6,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.574833030346781
+MiniLM_FAISS,6,My loan application was rejected. What can I do?,6.240624992642552
+WRRF_95_05,6,What is the minimum CIBIL score required for a personal loan?,4.361499974038452
+WRRF_90_10,6,My loan application was rejected. What can I do?,3.815000003669411
+WRRF_90_10,6,What is the minimum CIBIL score required for a personal loan?,4.088166984729469
+MiniLM_FAISS,6,How often do I need to update my KYC?,6.091208022553474
+WRRF_90_10,6,What is the maximum education loan I can get for studying abroad?,4.547416989225894
+WRRF_95_05,6,What documents do I need for KYC?,4.317082988563925
+WRRF_90_10,6,Can I foreclose my floating rate home loan without charges?,6.336791964713484
+MiniLM_FAISS,6,How long will my home loan take to get approved?,3.925333032384515
+WRRF_90_10,6,I got a call from someone claiming to be from the bank asking for my CVV,4.017875005956739
+WRRF_95_05,6,My loan application was rejected. What can I do?,4.168417013715953
+WRRF_95_05,6,How often do I need to update my KYC?,6.508000020403415
+MiniLM_FAISS,6,Multiple small transactions are showing up that I didn't make,3.6982499877922237
+WRRF_90_10,6,What documents do I need for KYC?,3.7940419861115515
+WRRF_95_05,6,How long does fraud investigation take?,6.0895829810760915
+MiniLM_FAISS,6,How long does fraud investigation take?,3.2931669848039746
+MiniLM_FAISS,6,What documents do I need for KYC?,3.3714169985614717
+MiniLM_FAISS,6,I got a call from someone claiming to be from the bank asking for my CVV,3.511040995363146
+WRRF_90_10,6,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",6.867832969874144
+MiniLM_FAISS,6,What is the minimum CIBIL score required for a personal loan?,3.4872080432251096
+WRRF_95_05,6,I got a call from someone claiming to be from the bank asking for my CVV,3.867666993755847
+WRRF_90_10,6,How long will my home loan take to get approved?,4.21187502797693
+WRRF_95_05,6,What is the maximum education loan I can get for studying abroad?,5.314083013217896
+WRRF_90_10,6,How often do I need to update my KYC?,4.489000013563782
+MiniLM_FAISS,6,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.8276659906841815
+MiniLM_FAISS,6,What is the maximum education loan I can get for studying abroad?,3.931624989490956
+WRRF_90_10,7,How long will my home loan take to get approved?,4.1560830431990325
+WRRF_90_10,7,How long does fraud investigation take?,5.33337501110509
+WRRF_90_10,7,Multiple small transactions are showing up that I didn't make,6.499208975583315
+MiniLM_FAISS,7,I got a call from someone claiming to be from the bank asking for my CVV,5.556999996770173
+MiniLM_FAISS,7,My loan application was rejected. What can I do?,6.602624955121428
+WRRF_95_05,7,How long will my home loan take to get approved?,4.571750003378838
+WRRF_90_10,7,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",5.081750045064837
+WRRF_90_10,7,Can I foreclose my floating rate home loan without charges?,4.8470410401932895
+MiniLM_FAISS,7,How long will my home loan take to get approved?,3.7373749655671418
+WRRF_95_05,7,How often do I need to update my KYC?,4.523207957390696
+MiniLM_FAISS,7,How often do I need to update my KYC?,5.199790990445763
+WRRF_95_05,7,How long does fraud investigation take?,4.6157919568941
+MiniLM_FAISS,7,Can I foreclose my floating rate home loan without charges?,4.500875016674399
+WRRF_90_10,7,How often do I need to update my KYC?,7.850624970160425
+WRRF_90_10,7,What is the minimum CIBIL score required for a personal loan?,5.55374997202307
+WRRF_90_10,7,What is the maximum education loan I can get for studying abroad?,5.292208981700242
+WRRF_90_10,7,I got a call from someone claiming to be from the bank asking for my CVV,4.975916992407292
+MiniLM_FAISS,7,How long does fraud investigation take?,3.809374989941716
+WRRF_95_05,7,Can I foreclose my floating rate home loan without charges?,4.223915981128812
+WRRF_95_05,7,What is the minimum CIBIL score required for a personal loan?,4.578833002597094
+WRRF_95_05,7,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.218000045511872
+WRRF_95_05,7,Multiple small transactions are showing up that I didn't make,4.089249996468425
+WRRF_95_05,7,I got a call from someone claiming to be from the bank asking for my CVV,4.119042016100138
+WRRF_90_10,7,My loan application was rejected. What can I do?,4.49262501206249
+WRRF_90_10,7,What documents do I need for KYC?,4.152583016548306
+MiniLM_FAISS,7,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.8134169881232083
+MiniLM_FAISS,7,What is the maximum education loan I can get for studying abroad?,3.5997910308651626
+MiniLM_FAISS,7,Multiple small transactions are showing up that I didn't make,3.6659170291386545
+WRRF_95_05,7,What documents do I need for KYC?,4.041540960315615
+MiniLM_FAISS,7,What documents do I need for KYC?,3.720708016771823
+MiniLM_FAISS,7,What is the minimum CIBIL score required for a personal loan?,3.7159169442020357
+WRRF_95_05,7,What is the maximum education loan I can get for studying abroad?,4.120583005715162
+WRRF_95_05,7,My loan application was rejected. What can I do?,4.078000027220696
+WRRF_95_05,8,What is the maximum education loan I can get for studying abroad?,4.15841699577868
+MiniLM_FAISS,8,Can I foreclose my floating rate home loan without charges?,3.685833013150841
+MiniLM_FAISS,8,How long will my home loan take to get approved?,3.5418340121395886
+MiniLM_FAISS,8,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.7935840082354844
+WRRF_90_10,8,What documents do I need for KYC?,4.030957992654294
+WRRF_90_10,8,My loan application was rejected. What can I do?,3.9622499607503414
+WRRF_90_10,8,Can I foreclose my floating rate home loan without charges?,4.008084011729807
+MiniLM_FAISS,8,I got a call from someone claiming to be from the bank asking for my CVV,4.004082991741598
+MiniLM_FAISS,8,My loan application was rejected. What can I do?,3.5825420054607093
+MiniLM_FAISS,8,Multiple small transactions are showing up that I didn't make,3.680917026940733
+MiniLM_FAISS,8,What documents do I need for KYC?,3.6533750244416296
+MiniLM_FAISS,8,How often do I need to update my KYC?,3.5797080490738153
+WRRF_95_05,8,Multiple small transactions are showing up that I didn't make,4.169999971054494
+WRRF_95_05,8,How long does fraud investigation take?,4.007040988653898
+WRRF_90_10,8,How long will my home loan take to get approved?,3.8373330025933683
+WRRF_90_10,8,How often do I need to update my KYC?,3.88270802795887
+MiniLM_FAISS,8,What is the maximum education loan I can get for studying abroad?,3.574665985070169
+WRRF_95_05,8,I got a call from someone claiming to be from the bank asking for my CVV,4.0199580253101885
+WRRF_95_05,8,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.55020897788927
+WRRF_95_05,8,What documents do I need for KYC?,5.056083027739078
+WRRF_90_10,8,I got a call from someone claiming to be from the bank asking for my CVV,5.415874999016523
+WRRF_95_05,8,My loan application was rejected. What can I do?,6.312541954685003
+MiniLM_FAISS,8,How long does fraud investigation take?,6.424708000849932
+WRRF_90_10,8,What is the minimum CIBIL score required for a personal loan?,6.348291994072497
+WRRF_95_05,8,What is the minimum CIBIL score required for a personal loan?,5.5629159905947745
+WRRF_95_05,8,Can I foreclose my floating rate home loan without charges?,5.641958967316896
+WRRF_90_10,8,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",6.820583017542958
+WRRF_90_10,8,Multiple small transactions are showing up that I didn't make,6.334916979540139
+WRRF_90_10,8,What is the maximum education loan I can get for studying abroad?,6.387375004123896
+WRRF_95_05,8,How often do I need to update my KYC?,4.576625011395663
+MiniLM_FAISS,8,What is the minimum CIBIL score required for a personal loan?,4.008584015537053
+WRRF_90_10,8,How long does fraud investigation take?,4.106917011085898
+WRRF_95_05,8,How long will my home loan take to get approved?,4.158333991654217
+WRRF_95_05,9,What is the maximum education loan I can get for studying abroad?,4.410583002027124
+MiniLM_FAISS,9,What is the maximum education loan I can get for studying abroad?,4.028666997328401
+WRRF_90_10,9,Can I foreclose my floating rate home loan without charges?,4.186209000181407
+WRRF_90_10,9,What documents do I need for KYC?,4.236916953232139
+WRRF_95_05,9,How often do I need to update my KYC?,4.2297919862903655
+MiniLM_FAISS,9,I got a call from someone claiming to be from the bank asking for my CVV,3.969125042203814
+WRRF_90_10,9,How often do I need to update my KYC?,3.767542017158121
+WRRF_90_10,9,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.2215000139549375
+MiniLM_FAISS,9,How often do I need to update my KYC?,3.5758339799940586
+WRRF_90_10,9,What is the maximum education loan I can get for studying abroad?,4.214749962557107
+WRRF_90_10,9,What is the minimum CIBIL score required for a personal loan?,4.0669579757377505
+WRRF_95_05,9,How long will my home loan take to get approved?,4.150875029154122
+WRRF_95_05,9,My loan application was rejected. What can I do?,4.635750025045127
+WRRF_95_05,9,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.277208005078137
+MiniLM_FAISS,9,How long will my home loan take to get approved?,3.4058329765684903
+WRRF_90_10,9,My loan application was rejected. What can I do?,4.275916959159076
+WRRF_95_05,9,I got a call from someone claiming to be from the bank asking for my CVV,4.058708029333502
+WRRF_90_10,9,I got a call from someone claiming to be from the bank asking for my CVV,4.4784589554183185
+WRRF_95_05,9,What is the minimum CIBIL score required for a personal loan?,3.8136669900268316
+MiniLM_FAISS,9,How long does fraud investigation take?,3.782541025429964
+WRRF_90_10,9,How long does fraud investigation take?,4.1878329939208925
+MiniLM_FAISS,9,My loan application was rejected. What can I do?,3.683916002046317
+WRRF_95_05,9,How long does fraud investigation take?,4.26625000545755
+WRRF_90_10,9,How long will my home loan take to get approved?,4.417374962940812
+WRRF_90_10,9,Multiple small transactions are showing up that I didn't make,4.353084019385278
+MiniLM_FAISS,9,Can I foreclose my floating rate home loan without charges?,3.5344999632798135
+MiniLM_FAISS,9,What documents do I need for KYC?,3.6801249952986836
+WRRF_95_05,9,Can I foreclose my floating rate home loan without charges?,4.360791004728526
+WRRF_95_05,9,Multiple small transactions are showing up that I didn't make,4.255583044141531
+WRRF_95_05,9,What documents do I need for KYC?,3.767209011130035
+MiniLM_FAISS,9,Multiple small transactions are showing up that I didn't make,3.5251660156063735
+MiniLM_FAISS,9,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.116832977160811
+MiniLM_FAISS,9,What is the minimum CIBIL score required for a personal loan?,4.009499971289188
+WRRF_95_05,10,How long does fraud investigation take?,4.444833029992878
+MiniLM_FAISS,10,What is the maximum education loan I can get for studying abroad?,3.9867919986136258
+MiniLM_FAISS,10,How often do I need to update my KYC?,3.7241249810904264
+WRRF_95_05,10,What documents do I need for KYC?,4.8802499659359455
+WRRF_90_10,10,My loan application was rejected. What can I do?,4.213874984998256
+MiniLM_FAISS,10,How long will my home loan take to get approved?,3.8935410557314754
+WRRF_90_10,10,What is the maximum education loan I can get for studying abroad?,4.810041980817914
+MiniLM_FAISS,10,My loan application was rejected. What can I do?,3.928790974896401
+WRRF_95_05,10,Multiple small transactions are showing up that I didn't make,4.057792015373707
+MiniLM_FAISS,10,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",3.4583749948069453
+WRRF_90_10,10,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.271874960977584
+WRRF_90_10,10,Multiple small transactions are showing up that I didn't make,5.773790995590389
+WRRF_95_05,10,My loan application was rejected. What can I do?,3.7975419545546174
+MiniLM_FAISS,10,I got a call from someone claiming to be from the bank asking for my CVV,3.651416045613587
+WRRF_90_10,10,What is the minimum CIBIL score required for a personal loan?,4.744249978102744
+WRRF_95_05,10,I got a call from someone claiming to be from the bank asking for my CVV,4.395790980197489
+WRRF_90_10,10,How long does fraud investigation take?,4.240540962200612
+MiniLM_FAISS,10,What documents do I need for KYC?,3.643708012532443
+WRRF_95_05,10,What is the maximum education loan I can get for studying abroad?,5.274124967399985
+WRRF_90_10,10,How often do I need to update my KYC?,4.815916996449232
+WRRF_95_05,10,"I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",4.526917007751763
+WRRF_95_05,10,What is the minimum CIBIL score required for a personal loan?,4.354458011221141
+MiniLM_FAISS,10,Multiple small transactions are showing up that I didn't make,4.179957963060588
+WRRF_95_05,10,How long will my home loan take to get approved?,4.22529096249491
+WRRF_95_05,10,How often do I need to update my KYC?,3.712999983690679
+MiniLM_FAISS,10,Can I foreclose my floating rate home loan without charges?,3.502583014778793
+WRRF_95_05,10,Can I foreclose my floating rate home loan without charges?,4.425875027664006
+WRRF_90_10,10,Can I foreclose my floating rate home loan without charges?,4.18870901921764
+WRRF_90_10,10,How long will my home loan take to get approved?,4.137583018746227
+WRRF_90_10,10,What documents do I need for KYC?,4.092458984814584
+MiniLM_FAISS,10,How long does fraud investigation take?,3.8863749941810966
+MiniLM_FAISS,10,What is the minimum CIBIL score required for a personal loan?,3.9155830163508654
+WRRF_90_10,10,I got a call from someone claiming to be from the bank asking for my CVV,4.647790978197008
