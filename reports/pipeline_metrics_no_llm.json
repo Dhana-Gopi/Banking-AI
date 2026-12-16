@@ -1,0 +1,37 @@
+{
+    "questions": 20,
+    "use_llm": false,
+    "llm_available": false,
+    "llm_model": null,
+    "llm_used_rate": 0.0,
+    "nlp_sources": {
+        "model": 20
+    },
+    "intent_accuracy": 0.95,
+    "risk_accuracy": 0.8,
+    "action_match_rate": 0.9,
+    "action_evaluated_questions": 20,
+    "response_accuracy": 0.6,
+    "response_accuracy_in_scope": 0.4667,
+    "mean_key_fact_recall": 0.7778,
+    "mean_semantic_similarity_answered": 0.5254,
+    "in_scope_questions": 15,
+    "out_of_scope_questions": 5,
+    "refusal_correctness": 1.0,
+    "false_refusal_rate": 0.0,
+    "coverage_distribution": {
+        "PARTIALLY_SUPPORTED": 15,
+        "INSUFFICIENT_EVIDENCE": 5
+    },
+    "citation_validity": 1.0,
+    "citation_gold_hit_rate": 0.8,
+    "mean_latency_ms": 38.48,
+    "p95_latency_ms": 47.15,
+    "mean_llm_extraction_ms": null,
+    "mean_llm_response_ms": null,
+    "definitions": {
+        "response_correct": "out-of-scope: refused; in-scope: not refused and key-fact recall >= 0.5 (numbers in reference that appear in cited policy sections), else MiniLM similarity >= 0.6",
+        "action_match": "at least one suggested action equals a keyword-mapped QA suggested_action",
+        "citation_validity": "all citations are retrieved chunk IDs"
+    }
+}
