@@ -37,8 +37,6 @@ tests
 .pytest_cache
 .coverage
 
-# Reports
-reports
 
 # Logs
 **/*.log

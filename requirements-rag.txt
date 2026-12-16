@@ -1,4 +1,4 @@
+# Retrieval stack (embeddings + vector index). Install this for the full app.
 -r requirements.txt
 sentence-transformers>=4,<6
 faiss-cpu>=1.10,<2
-ollama>=0.4,<1

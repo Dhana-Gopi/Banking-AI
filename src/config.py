@@ -1,5 +1,7 @@
 """Centralized configuration for the Banking AI project."""
 
+import os
+
 from pathlib import Path
 
 
@@ -100,18 +102,6 @@ TFIDF_NORM = "l2"
 TFIDF_USE_STOPWORDS = True
 
 # ==========================================
-# Retrieval Artifact Paths
-# ==========================================
-
-ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
-
-INDEX_PATH = ARTIFACTS_DIR / "policy_index.faiss"
-
-METADATA_PATH = ARTIFACTS_DIR / "policy_metadata.json"
-
-EMBEDDINGS_PATH = ARTIFACTS_DIR / "policy_embeddings.npy"
-
-# ==========================================
 # TF-IDF Artifact Configuration
 # ==========================================
 
@@ -159,3 +149,64 @@ MIN_RETRIEVAL_RESULTS = 1
 # ==========================================
 
 GUARDRAIL_EXPERIMENT = "Banking-AI-Guardrails"
+
+
+# ==========================================
+# Local LLM (Ollama) Configuration
+# ==========================================
+
+OLLAMA_BASE_URL = os.getenv(
+    "OLLAMA_BASE_URL",
+    "http://127.0.0.1:11434"
+)
+
+# 7B selected in notebook 04 §8: 3B failed structured extraction.
+LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5:7b")
+
+LLM_TEMPERATURE = 0
+
+LLM_MAX_TOKENS = 400
+
+LLM_TIMEOUT_SECONDS = 180
+
+LLM_AVAILABILITY_TIMEOUT_SECONDS = 3
+
+
+# ==========================================
+# NLP Layer (Intent + Sentiment) Configuration
+# ==========================================
+
+INTENT_MODEL_PATH = ARTIFACTS_DIR / "intent_model.joblib"
+
+SENTIMENT_MODEL_PATH = ARTIFACTS_DIR / "sentiment_model.joblib"
+
+# Ticket category -> assistant intent label
+INTENT_LABEL_MAP = {
+    "Fraud/Unauthorized": "Fraud",
+    "Loan": "Loan",
+    "KYC": "KYC",
+    "Account Access": "Account Access",
+}
+
+# Below this top-class probability a query is labelled "General"
+# 0.50 chosen by off-topic probe (8/10 caught, QA accuracy unchanged 0.95)
+GENERAL_INTENT_THRESHOLD = 0.50
+
+INTENT_LABELS = ["Fraud", "Loan", "KYC", "Account Access", "General"]
+
+
+# ==========================================
+# Risk Classification Configuration
+# ==========================================
+
+FRAUD_MODEL_PATH = ARTIFACTS_DIR / "fraud_model.joblib"
+
+RISK_LEVELS = ["High", "Medium", "Low"]
+
+
+# ==========================================
+# SQLite Database (query log + structured data)
+# ==========================================
+
+DATABASE_PATH = DATA_DIR / "banking_support.db"
+

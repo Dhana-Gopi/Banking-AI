@@ -1,4 +1,9 @@
+# Core runtime (data, classical ML, app)
 pandas==2.2.3
 numpy==2.3.5
 scikit-learn==1.8.0
+joblib>=1.4,<2
+requests>=2.31,<3
+pydantic>=2.7,<3
+altair>=5,<7
 streamlit>=1.45,<2
