@@ -870,8 +870,7 @@ def slide_conclusion(prs):
              size=20, color=YELLOW, bold=True)
     notes(slide, "Summarise the three takeaways, then run the live demo: the ₹10,000 debit, "
                  "the CIBIL question, the out-of-scope EMI question being refused, and a "
-                 "transaction risk check. Then take questions; reports/VIVA_QA.md has prepared "
-                 "answers.")
+                 "transaction risk check. Then take questions.")
 
 
 def build() -> Path:

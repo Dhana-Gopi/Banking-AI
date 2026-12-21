@@ -70,7 +70,6 @@ Other commands:
 - Tests: `python -m pytest -q` (130 tests; Ollama is mocked).
 - End-to-end evaluation: `python -m src.evaluate_pipeline`, or add `--no-llm` to run without the LLM.
 - Presentation: `python scripts/make_presentation.py` rebuilds `reports/Banking_AI_Presentation.pptx` (15 slides with speaker notes) from the numbers in `reports/`.
-- Walkthrough PDF: `reports/Project_Walkthrough.pdf` (32 pages: goal, data, every phase, findings, fixes, glossary). Its source is `reports/walkthrough/Project_Walkthrough.html`; to rebuild it, print that file to PDF with Chrome.
 - Docker: `docker build -t banking-ai . && docker run -p 8501:8501 banking-ai`. Ollama must be running on the host.
 
 ## Demo walkthrough
