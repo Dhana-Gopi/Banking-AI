@@ -439,7 +439,7 @@ def slide_architecture(prs):
         ("Streamlit", "5-page dashboard"),
         ("SQLite", "7 normalized tables, 11 indexes, query log"),
         ("MLflow", "retrieval, guardrail and pipeline runs"),
-        ("pytest", "129 tests, Ollama mocked"),
+        ("pytest", "130 tests, Ollama mocked"),
     ]
     width2 = Inches(2.88)
     for index, (head, body) in enumerate(supports):
@@ -452,7 +452,7 @@ def slide_architecture(prs):
     notes(slide, "The architecture from the brief, as code. Each stage is its own module in "
                  "src/. The two dark cards are the heart of RAG: hybrid retrieval and the "
                  "verified extraction step. Supporting pieces: Streamlit, SQLite, MLflow and "
-                 "129 automated tests.")
+                 "130 automated tests.")
 
 
 def slide_nlp(prs):

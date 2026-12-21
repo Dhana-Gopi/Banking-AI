@@ -67,18 +67,20 @@ If Ollama is not running, the app still answers, quoting the best-matching polic
 6. Run the app: `streamlit run app.py`, then open http://localhost:8501.
 
 Other commands:
-- Tests: `python -m pytest -q` (129 tests; Ollama is mocked).
+- Tests: `python -m pytest -q` (130 tests; Ollama is mocked).
 - End-to-end evaluation: `python -m src.evaluate_pipeline`, or add `--no-llm` to run without the LLM.
 - Presentation: `python scripts/make_presentation.py` rebuilds `reports/Banking_AI_Presentation.pptx` (15 slides with speaker notes) from the numbers in `reports/`.
+- Walkthrough PDF: `reports/Project_Walkthrough.pdf` (32 pages: goal, data, every phase, findings, fixes, glossary). Its source is `reports/walkthrough/Project_Walkthrough.html`; to rebuild it, print that file to PDF with Chrome.
 - Docker: `docker build -t banking-ai . && docker run -p 8501:8501 banking-ai`. Ollama must be running on the host.
 
 ## Demo walkthrough
 1. **Project Overview** shows the datasets, the category and fraud charts, and the architecture.
-2. **Ask the Assistant**: click the sample *"I see a transaction of ₹10,000 I didn't make"* and press Ask. Expect intent **Fraud**, risk **High**, an answer citing *Fraud Handling Policy §3* (report within 72 hours) and actions **Block card / Escalate to fraud team / Raise dispute**.
-3. Click the sample *"I lost my job. Can I pause my loan EMIs?"*. The policies don't cover it, so the assistant **refuses** and refers the customer to an agent, instead of inventing an answer.
-4. **Transaction Risk Check**: enter an amount and an hour to get the fraud probability and its reasons. Browse transactions page by page.
-5. **Model Performance** shows the intent, sentiment, fraud, retrieval, guardrail and pipeline metrics.
-6. **Query History** shows every question asked, logged to SQLite.
+2. **Design & Findings** explains the system design, why each component was chosen, the key results, and the problems found and how they were fixed.
+3. **Ask the Assistant**: click the sample *"I see a transaction of ₹10,000 I didn't make"* and press Ask. Expect intent **Fraud**, risk **High**, an answer citing *Fraud Handling Policy §3* (report within 72 hours) and actions **Block card / Escalate to fraud team / Raise dispute**.
+4. Click the sample *"I lost my job. Can I pause my loan EMIs?"*. The policies don't cover it, so the assistant **refuses** and refers the customer to an agent, instead of inventing an answer.
+5. **Transaction Risk Check**: enter an amount and an hour to get the fraud probability and its reasons. Browse transactions page by page.
+6. **Model Performance** shows the intent, sentiment, fraud, retrieval, guardrail and pipeline metrics.
+7. **Query History** shows every question asked, logged to SQLite.
 
 ## Project structure
 ```

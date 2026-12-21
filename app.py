@@ -103,6 +103,18 @@ hr {border-color:#EDE8D9 !important}
 .flow-arrow{align-self:center;color:#C78B00;font-weight:900;font-size:18px}
 .answer-box{background:#FFFFFF;border:1px solid #EDE8D9;border-left:4px solid #F4B400;border-radius:10px;padding:14px 18px;margin:8px 0 6px;font-size:15px;line-height:1.6;color:#202735}
 .action-card{border:1px solid #EDE8D9;border-radius:9px;padding:9px 12px;margin:6px 0;font-size:13.5px;line-height:1.45}
+.fix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin:6px 0 14px}
+.fix-card{border:1px solid #EDE8D9;border-radius:11px;padding:12px 14px;background:#fff;font-size:13px;line-height:1.5;color:#202735}
+.fix-card .fix-title{font-weight:850;font-size:14px;margin-bottom:6px}
+.fix-card .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:5px;margin-right:6px}
+.fix-card .t-prob{background:#FDEBE3;color:#9A3412}
+.fix-card .t-fix{background:#FFF4C2;color:#7A5600}
+.fix-card .t-res{background:#E9F5EC;color:#256B3E}
+.fix-card div{margin:4px 0}
+.lane-label{font-weight:800;color:#9A7400;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:12px 0 2px}
+.design-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 12px}
+.design-table th{background:#FFF4C2;color:#202735;text-align:left;padding:8px 10px;border-bottom:2px solid #F2C300}
+.design-table td{padding:8px 10px;border-bottom:1px solid #EDE8D9;vertical-align:top;color:#202735}
 .fallback{background:#FFF4E5;border-left:4px solid #D97706;padding:12px 16px;border-radius:8px;margin:10px 0;color:#5B3A00}
 </style>''', unsafe_allow_html=True)
 
@@ -350,7 +362,7 @@ st.markdown('<h1 style="text-align:center;font-weight:900;color:#202735;margin-b
 st.markdown('<p style="text-align:center;color:#666;margin:2px 0 12px">Intent &amp; sentiment NLP '
             '• Hybrid FAISS retrieval • Guardrailed RAG (qwen2.5:7b) • Fraud risk • '
             'Educational prototype</p>', unsafe_allow_html=True)
-PAGES = ["Project Overview", "Ask the Assistant", "Transaction Risk Check",
+PAGES = ["Project Overview", "Design & Findings", "Ask the Assistant", "Transaction Risk Check",
          "Model Performance", "Query History"]
 page = st.radio("Navigation", PAGES, horizontal=True, label_visibility="collapsed",
                 key="top_navigation")
@@ -458,6 +470,184 @@ def page_overview() -> None:
         ]
         insights_panel("Dataset Key Takeaways", points,
                        f"{stats.get('customers', 0)} customers · {stats.get('policies', 0)} policies")
+
+
+# ---------------------------------------------------------------------------
+# 1b. Design & Findings - system design, results, and what was fixed
+# ---------------------------------------------------------------------------
+OFFLINE_FLOW = [
+    ("4 policy documents", "Fraud, loan, KYC and refund & dispute policies (.txt)."),
+    ("Chunk by section", "Split at headings → 31 chunks with policy + section metadata."),
+    ("Embed + index", "MiniLM-L6 (384-d) → FAISS IndexFlatIP, plus a TF-IDF index."),
+    ("Train models", "Intent + sentiment (200 tickets), fraud Random Forest (2,000 txns)."),
+    ("Artifacts", "Index, chunks and .joblib models saved to artifacts/."),
+]
+
+ONLINE_FLOW = [
+    ("Query", "Customer question in plain English."),
+    ("Intent + urgency", "TF-IDF + Logistic Regression; urgency from keywords."),
+    ("Hybrid retrieval", "FAISS 90% + TF-IDF 10%, weighted RRF, top 4 chunks."),
+    ("Guardrail 1", "Best semantic score < 0.35 → refuse and refer to an agent."),
+    ("LLM extraction", "qwen2.5:7b returns answer + verbatim quote + chunk ID as JSON."),
+    ("Guardrail 2", "Python checks the quote is in the chunk and numbers are in the evidence."),
+    ("Risk + actions", "Rules on intent + keywords → High/Medium/Low and next steps."),
+    ("Log", "Answer, citations, risk and latency stored in SQLite."),
+]
+
+DESIGN_ROWS = [
+    ("Intent / sentiment", "TF-IDF (word + char) + Logistic Regression",
+     "Tiny, template-style data: a linear model is fast, explainable and enough."),
+    ("Embeddings", "all-MiniLM-L6-v2 (384-d)", "Small, CPU-friendly, strong on short questions."),
+    ("Vector store", "FAISS IndexFlatIP", "Exact cosine search; 31 chunks need no approximate index."),
+    ("Keyword search", "TF-IDF with custom stopwords",
+     "Catches exact terms (CIBIL, KYC); keeps words like not / within / only."),
+    ("Fusion", "Weighted reciprocal rank fusion 90/10", "Best MRR of all tested combinations."),
+    ("LLM", "qwen2.5:7b via Ollama, temperature 0",
+     "Runs locally (data never leaves the machine), free and reproducible."),
+    ("Output control", "JSON schema + Pydantic + Python quote check",
+     "The model cannot invent a citation: every quote is verified."),
+    ("Fraud model", "Random Forest, balanced classes, threshold 0.31",
+     "Threshold chosen for recall (F2): a missed fraud costs more than a false alarm."),
+    ("Storage", "SQLite, normalised tables, 11 indexes", "Zero-setup database for logs and data."),
+    ("Ops", "MLflow, pytest (130 tests), Docker, GitHub Actions",
+     "Tracked experiments, repeatable builds, automatic testing on every push."),
+]
+
+RECOVERIES = [
+    ("Fake 100% intent accuracy",
+     "Normal cross-validation scored 1.00. The 200 tickets contain only 66 distinct sentences, "
+     "so the same text was in train and test (data leakage).",
+     "Switched to grouped cross-validation: every distinct sentence stays on one side.",
+     "Honest accuracy 62.5% (macro-F1 0.59); 95% on the 20 QA questions."),
+    ("Sentiment cannot be learned",
+     "Sentiment scored 19%, exactly the majority baseline; identical sentences carry different "
+     "sentiment labels.",
+     "Reported it honestly and took urgency from keywords (stolen, immediately, didn't make).",
+     "Urgency is reliable and feeds the risk level."),
+    ("Fraud model 'too perfect'",
+     "Shortcut columns (merchant, city, transaction type, international / geo / velocity / high-amount flags) separate fraud perfectly in this synthetic data → ROC-AUC 1.0.",
+     "Dropped them (and fraud_reason, which leaks the label); kept amount and time features only.",
+     "Realistic ROC-AUC 0.938, recall 85.2% at threshold 0.31."),
+    ("LLM invented facts",
+     "Without context, Qwen said the minimum CIBIL score is ~600 (policy: 720). A loose prompt "
+     "invented a 'Section 7.2.3'; a strict prompt refused even when evidence was present.",
+     "Split the job: the LLM only extracts an answer + verbatim quote; Python verifies it.",
+     "Citation validity 100%, false refusals 0%."),
+    ("3B model too weak",
+     "qwen2.5:3b returned empty answers and failed JSON-schema validation.",
+     "Moved to qwen2.5:7b at temperature 0.",
+     "Correct, verifiable extraction ('720' with a real quote)."),
+    ("Plain RRF hurt retrieval",
+     "50/50 fusion dropped MRR to 0.803 because TF-IDF alone is weaker (MRR 0.67).",
+     "Weighted the fusion 90% semantic / 10% keyword.",
+     "MRR 0.955, hit rate 1.0, ~5 ms."),
+    ("Stopwords removed meaning",
+     "Default stopword lists delete 'not', 'within', 'before', 'only', which change policy rules.",
+     "Built a custom stopword list that protects them.",
+     "TF-IDF hit rate 0.73 → 0.91."),
+    ("Guardrail alone leaks",
+     "The best threshold (0.35, F1 0.846) still lets 44% of unanswerable questions through.",
+     "Added stage 2 (quote check) and a number check as a second line of defence.",
+     "All 5 out-of-scope questions refused."),
+    ("Off-topic questions got a banking label",
+     "The classifier always picks one of 4 intents, even for unrelated questions.",
+     "Added a 'General' intent when the top probability is below 0.50.",
+     "Catches 8 of 10 off-topic probes without losing QA accuracy."),
+    ("₹10,000 statement got 'no answer'",
+     "'I see a transaction of ₹10,000 I didn't make' is a statement, not a question, so the LLM "
+     "found no evidence.",
+     "Statements use a 'what should the customer do next' requirement.",
+     "Now a supported answer citing Fraud Policy §3; QA accuracy stays 65%."),
+    ("Ollama may be down",
+     "Without the LLM server the app would fail.",
+     "Extractive fallback quotes the top policy lines, with a banner.",
+     "Still 60% accurate at ~38 ms per question."),
+]
+
+
+def flow_html(steps) -> str:
+    parts = []
+    for i, (head, body) in enumerate(steps):
+        if i:
+            parts.append('<div class="flow-arrow">→</div>')
+        parts.append(f'<div class="flow-step"><b>{escape(head)}</b>{escape(body)}</div>')
+    return '<div class="flow">' + "".join(parts) + "</div>"
+
+
+def page_design() -> None:
+    heading("Design & Findings", "How the system is built, what the results show, and the "
+            "problems found and fixed along the way")
+    note("<b>In one sentence.</b> A support-agent assistant that classifies a customer query, "
+         "retrieves the bank's own policy, writes an answer that must quote that policy word for "
+         "word, and flags fraud risk with a suggested next action, all running locally.")
+
+    section("System design")
+    st.markdown('<div class="lane-label">Offline · build once (python -m src.build_index, '
+                'src.baseline, src.risk)</div>' + flow_html(OFFLINE_FLOW), unsafe_allow_html=True)
+    st.markdown('<div class="lane-label">Online · every customer question (~4 s)</div>'
+                + flow_html(ONLINE_FLOW), unsafe_allow_html=True)
+    note("<b>Two independent safety nets.</b> Guardrail 1 refuses questions the policies "
+         "clearly don't cover. Guardrail 2 catches the rest: if the model's quote is not found in "
+         "the cited chunk, or the answer contains a number that is not in the evidence, the app "
+         "falls back to quoting the policy instead of trusting the model.")
+
+    section("Architecture · components and why they were chosen")
+    rows = "".join(f"<tr><td><b>{escape(a)}</b></td><td>{escape(b)}</td><td>{escape(c)}</td></tr>"
+                   for a, b, c in DESIGN_ROWS)
+    st.markdown('<table class="design-table"><tr><th>Layer</th><th>Technology</th>'
+                f'<th>Why</th></tr>{rows}</table>', unsafe_allow_html=True)
+
+    section("Key findings")
+    metric_row([
+        ("Response accuracy", "65%", "End-to-end on 20 QA pairs (in-scope 53%)"),
+        ("Out-of-scope refused", "100%", "5 of 5 refused; 0% false refusals"),
+        ("Citation validity", "100%", "Every quote verified in its cited chunk"),
+        ("Mean latency", "~4.3 s", "Per question with qwen2.5:7b"),
+    ])
+    metric_row([
+        ("Retrieval MRR", "0.955", "WRRF 90/10, hit rate 1.0, ~5 ms"),
+        ("Intent accuracy", "95%", "On QA pairs; grouped CV 62.5%"),
+        ("Fraud recall", "85.2%", "Precision 45.2%, ROC-AUC 0.938"),
+        ("Risk agreement", "95%", "With QA labels; 72.5% with ticket labels"),
+    ])
+    left, right = st.columns([1, 1], gap="large")
+    with left:
+        insights_panel("What worked", [
+            ("Grounding beats a bigger model",
+             "Retrieval fixed the CIBIL hallucination (600 → 720) that no prompt could fix."),
+            ("Verify, don't trust",
+             "Splitting extraction (LLM) from verification (Python) gave 100% valid citations."),
+            ("Safe by default",
+             "Unanswerable questions are refused and referred to an agent, never guessed."),
+        ])
+    with right:
+        insights_panel("Where it still fails", [
+            ("Missing facts", "QA001, QA004, QA008 are correct but leave out a key fact."),
+            ("Neighbouring section", "QA011 quotes the section next to the right one."),
+            ("Paraphrases", "QA003, QA005, QA020 return 'no answer found'."),
+        ])
+
+    section("Problems found and how I fixed them")
+    cards = "".join(
+        '<div class="fix-card"><div class="fix-title">' + escape(title) + "</div>"
+        '<div><span class="tag t-prob">Problem</span>' + escape(prob) + "</div>"
+        '<div><span class="tag t-fix">Fix</span>' + escape(fix) + "</div>"
+        '<div><span class="tag t-res">Result</span>' + escape(res) + "</div></div>"
+        for title, prob, fix, res in RECOVERIES)
+    st.markdown('<div class="fix-grid">' + cards + "</div>", unsafe_allow_html=True)
+
+    section("Limitations and next steps")
+    a, b = st.columns(2, gap="large")
+    a.markdown("**Limitations**\n"
+               "- Small, template-generated data: 66 distinct ticket texts, 20 QA pairs.\n"
+               "- No account-access policy, so those questions go to an agent.\n"
+               "- Accuracy is graded automatically (key facts + similarity), not by humans.\n"
+               "- The fraud model uses only amount and time features.")
+    b.markdown("**Next steps**\n"
+               "- Collect more, real (anonymised) data.\n"
+               "- Add an account-access policy document.\n"
+               "- Add a re-ranker to fix neighbouring-section quotes.\n"
+               "- Human grading and re-tuning the 0.35 threshold on a larger set.")
 
 
 # ---------------------------------------------------------------------------
@@ -1269,7 +1459,8 @@ def page_history() -> None:
 # Router - every page is wrapped so users never see a stack trace
 # ---------------------------------------------------------------------------
 try:
-    {"Project Overview": page_overview, "Ask the Assistant": page_ask,
+    {"Project Overview": page_overview, "Design & Findings": page_design,
+     "Ask the Assistant": page_ask,
      "Transaction Risk Check": page_risk, "Model Performance": page_performance,
      "Query History": page_history}[page]()
 except Exception as err:

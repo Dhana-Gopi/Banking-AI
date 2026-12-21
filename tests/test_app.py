@@ -16,7 +16,7 @@ from streamlit.testing.v1 import AppTest
 from src import config, database
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
-PAGES = ["Project Overview", "Ask the Assistant", "Transaction Risk Check",
+PAGES = ["Project Overview", "Design & Findings", "Ask the Assistant", "Transaction Risk Check",
          "Model Performance", "Query History"]
 
 FAKE_RESULT = {
