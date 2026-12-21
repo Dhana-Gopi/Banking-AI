@@ -17,7 +17,7 @@ from src import config, database
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 PAGES = ["Project Overview", "Design & Findings", "Ask the Assistant", "Transaction Risk Check",
-         "Model Performance", "Query History"]
+         "Model Performance"]
 
 FAKE_RESULT = {
     "query": "I see a transaction of ₹10,000 I didn't make",
@@ -96,9 +96,6 @@ def test_ask_flow_logs_query(fake_modules):
     assert "Your card will be blocked" in text
     assert "fell back" in text
     assert database.count_query_logs(db_path=config.DATABASE_PATH) == 1
-    at.radio(key="top_navigation").set_value("Query History").run()
-    assert not at.exception and not at.error
-    assert len(at.dataframe) >= 1
 
 
 def test_ask_without_pipeline_shows_friendly_error(monkeypatch, tmp_path):

@@ -439,7 +439,7 @@ def slide_architecture(prs):
         ("Streamlit", "5-page dashboard"),
         ("SQLite", "7 normalized tables, 11 indexes, query log"),
         ("MLflow", "retrieval, guardrail and pipeline runs"),
-        ("pytest", "130 tests, Ollama mocked"),
+        ("pytest", "129 tests, Ollama mocked"),
     ]
     width2 = Inches(2.88)
     for index, (head, body) in enumerate(supports):
@@ -452,7 +452,7 @@ def slide_architecture(prs):
     notes(slide, "The architecture from the brief, as code. Each stage is its own module in "
                  "src/. The two dark cards are the heart of RAG: hybrid retrieval and the "
                  "verified extraction step. Supporting pieces: Streamlit, SQLite, MLflow and "
-                 "130 automated tests.")
+                 "129 automated tests.")
 
 
 def slide_nlp(prs):
@@ -743,7 +743,7 @@ def slide_fraud(prs):
 
 def slide_app(prs):
     slide = new_slide(prs, "A five-page Streamlit dashboard for support agents",
-                      "Overview · Ask the Assistant · Transaction Risk Check · Model Performance · Query History",
+                      "Overview · Design & Findings · Ask the Assistant · Transaction Risk Check · Model Performance",
                       number=12)
     images = [
         (FIGURES / "app_overview.png", "Project Overview: data, architecture, takeaways"),
@@ -767,7 +767,8 @@ def slide_app(prs):
     notes(slide, "The required interface: query input, response output and risk indicator, "
                  "plus actions, retrieved passages and latency. Transaction Risk Check scores a "
                  "transaction and browses the data page by page from SQLite. Model Performance "
-                 "shows all the metrics. Query History lists every question asked. Switch to the "
+                 "shows all the metrics, and Design & Findings explains the design and the fixes. "
+                 "Every question is still logged to SQLite. Switch to the "
                  "live demo here if time allows.")
 
 

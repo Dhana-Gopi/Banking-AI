@@ -5,10 +5,11 @@ Educational prototype - NOT a real banking system.
 
 Views
   1. Project Overview        - problem, architecture, dataset statistics
-  2. Ask the Assistant       - intent + sentiment -> hybrid retrieval -> guardrails -> RAG answer
-  3. Transaction Risk Check  - fraud model on one transaction + paginated transaction browser
-  4. Model Performance       - saved reports (intent, sentiment, fraud, retrieval, guardrails, pipeline)
-  5. Query History           - SQLite log of questions asked in this app
+  2. Design & Findings       - system design, key results, problems found and how they were fixed
+  3. Ask the Assistant       - intent + sentiment -> hybrid retrieval -> guardrails -> RAG answer
+  4. Transaction Risk Check  - fraud model on one transaction + paginated transaction browser
+  5. Model Performance       - saved reports (intent, sentiment, fraud, retrieval, guardrails, pipeline)
+Every question asked is still logged to SQLite (query_logs).
 
 Style mirrors the Retinal OCT project app (same theme, cards and layout).
 Model / pipeline modules (src.rag, src.risk) are imported lazily so the app
@@ -363,7 +364,7 @@ st.markdown('<p style="text-align:center;color:#666;margin:2px 0 12px">Intent &a
             '• Hybrid FAISS retrieval • Guardrailed RAG (qwen2.5:7b) • Fraud risk • '
             'Educational prototype</p>', unsafe_allow_html=True)
 PAGES = ["Project Overview", "Design & Findings", "Ask the Assistant", "Transaction Risk Check",
-         "Model Performance", "Query History"]
+         "Model Performance"]
 page = st.radio("Navigation", PAGES, horizontal=True, label_visibility="collapsed",
                 key="top_navigation")
 note(DISCLAIMER)
@@ -1406,63 +1407,12 @@ def page_performance() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 5. Query History
-# ---------------------------------------------------------------------------
-def page_history() -> None:
-    heading("Query History", "Every question asked in this app is logged to SQLite (query_logs)")
-    if not db_ready():
-        return
-    from src import database
-    try:
-        a, b, c = st.columns([1, 1, 1.6], gap="medium")
-        intent = a.selectbox("Intent", ["All"] + list(config.INTENT_LABELS), key="hist_intent")
-        risk = b.selectbox("Risk level", ["All"] + list(config.RISK_LEVELS), key="hist_risk")
-        search = c.text_input("Search text", key="hist_search")
-        filters = {"intent": intent, "risk_level": risk, "search": search.strip()}
-        total_all = database.count_query_logs()
-        if total_all == 0:
-            note("No questions logged yet. Ask something on the <b>Ask the Assistant</b> page and "
-                 "it will appear here.")
-            return
-        summary = database.query_log_summary()
-        left, right = st.columns([3.2, 1.25], gap="large")
-        with left:
-            total = database.count_query_logs(filters)
-            limit, offset = paginate(total, "hist", default_size=10)
-            df = database.fetch_query_logs(filters, limit=limit, offset=offset)
-            df["llm_used"] = df["llm_used"].map({1: "Yes", 0: "No"})
-            st.dataframe(df, hide_index=True, width="stretch",
-                         column_config={"latency_ms": st.column_config.NumberColumn(
-                             "Latency (ms)", format="%.0f")})
-            by_intent = summary.groupby("intent", as_index=False)["queries"].sum()
-            chart(bar_chart(by_intent, "intent", "queries", y_title="Questions"),
-                  "Questions by intent",
-                  "How many logged questions fell into each topic; it shows what customers "
-                  "ask about most in this demo.")
-        with right:
-            by_risk = summary.groupby("risk_level")["queries"].sum().to_dict()
-            llm_share = summary["llm_answers"].sum() / max(summary["queries"].sum(), 1)
-            avg = (summary["avg_latency_ms"] * summary["queries"]).sum() / max(summary["queries"].sum(), 1)
-            insights_panel("History Key Takeaways", [
-                ("Questions logged", f"{total_all} questions in total, {total} match the filters."),
-                ("High-risk share", f"{by_risk.get('High', 0)} of {total_all} were rated High risk "
-                 "and would be escalated to the fraud team."),
-                ("LLM vs fallback", f"{llm_share:.0%} were answered by the local LLM; the rest "
-                 "used the extractive fallback."),
-                ("Average latency", f"{avg:,.0f} ms per question end-to-end."),
-            ])
-    except Exception as err:
-        show_error("Could not read the query history from SQLite.", err)
-
-
-# ---------------------------------------------------------------------------
 # Router - every page is wrapped so users never see a stack trace
 # ---------------------------------------------------------------------------
 try:
     {"Project Overview": page_overview, "Design & Findings": page_design,
      "Ask the Assistant": page_ask,
-     "Transaction Risk Check": page_risk, "Model Performance": page_performance,
-     "Query History": page_history}[page]()
+     "Transaction Risk Check": page_risk, "Model Performance": page_performance}[page]()
 except Exception as err:
     traceback.print_exc()            # full details go to the terminal running streamlit
     st.error("Something went wrong while building this page. Please refresh, or try "
