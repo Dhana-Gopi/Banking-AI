@@ -61,7 +61,7 @@ REQUIREMENT_TEMPLATE = (
 
 # Statements with no question ("I see a transaction of ₹10,000 I didn't
 # make") gave found=false with the template above; asking explicitly for
-# next steps let the model locate the reporting process (lead, 2026-12-16).
+# next steps let the model locate the reporting process.
 STATEMENT_REQUIREMENT_TEMPLATE = (
     "The policy rules, steps, timelines or limits that apply to this "
     "customer situation, including what the customer should do next: "
@@ -294,7 +294,7 @@ def verify_extraction(extraction, evidence):
 
 
 # ======================================================================
-# NLP layer: Agent A models with a keyword fallback
+# NLP layer: trained models (src.baseline / src.risk) with a keyword fallback
 # ======================================================================
 
 INTENT_KEYWORDS = {
@@ -410,7 +410,7 @@ def keyword_query_risk(intent, urgency, text):
 
 class NLPLayer:
     """
-    Lazily loads Agent A's models; falls back to keyword rules.
+    Lazily loads the trained NLP models; falls back to keyword rules.
 
     `source` fields in the output say which path was used.
     """
@@ -523,7 +523,7 @@ def get_nlp_layer():
 
 class BankingAssistant:
     """
-    Customer-support assistant implementing the shared contract.
+    Customer-support assistant used by the dashboard and the evaluation.
 
     Parameters
     ----------
@@ -748,7 +748,7 @@ class BankingAssistant:
 
     def answer(self, query):
         """
-        Answer one customer query; returns the contract dict.
+        Answer one customer query; returns the result dict.
 
         Never raises for Ollama problems. An invalid query (not a
         non-empty string) returns a result with `error` set.
